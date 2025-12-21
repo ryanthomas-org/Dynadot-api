@@ -89,7 +89,7 @@ function getCurrentDNSSetings(){
 
   #Check if response is valid
   responseCode="$(echo "cat /GetDnsResponse/GetDnsHeader/ResponseCode/text()" | xmllint --nocdata --shell ${getResponseFile} | sed '1d;$d')"
-  if [ "$responseCode" -ne 0 ]; then
+  if [ "$responseCode" != '0' ]; then
       writeLog "Error: Response Code $responseCode"
 
       #Api keys from dynadot are 42 chars long
